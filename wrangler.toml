@@ -1,0 +1,38 @@
+name = "filecodebox"
+main = "src/index.js"
+compatibility_date = "2024-10-14"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "FILECODEBOX_KV"
+id = "REPLACE_WITH_YOUR_KV_ID"
+preview_id = "REPLACE_WITH_YOUR_KV_PREVIEW_ID"
+
+[vars]
+# WebDAV 配置 - 通过环境变量填写
+WEBDAV_URL = "REPLACE_WITH_WEBDAV_URL"
+WEBDAV_USERNAME = "REPLACE_WITH_WEBDAV_USERNAME"
+
+# 建议用 Secrets 配置敏感变量：
+#   wrangler secret put WEBDAV_PASSWORD         # WebDAV 密码
+#   wrangler secret put PERMANENT_PASSWORD      # 永久保存的密码，默认 123456
+
+# 以下为非敏感/容量限制等可公开变量（可按需覆盖默认值）
+MAX_FILE_SIZE = "90"                               # 文件最大尺寸（MB 或字节）- 默认 90MB
+MAX_TEXT_SIZE = "5"                                # 文本最大尺寸（MB 或字节）- 默认 5MB
+QR_API = "https://api.qrserver.com/v1/create-qr-code/"   # 二维码服务地址
+NOTICE_TTL_HOURS = "24"                           # 首次声明弹窗再次出现的间隔（小时）
+
+# 速率限制（每分钟请求数上限）
+UPLOAD_FILE_RPM = "10"
+UPLOAD_TEXT_RPM = "20"
+VERIFY_PERM_RPM = "20"
+GET_INFO_RPM = "120"
+DOWNLOAD_RPM = "60"
+
+# 验证码功能开关（防止恶意刷上传）
+ENABLE_CAPTCHA = "false"                          # 是否启用验证码功能，默认关闭
+
+[triggers]
+crons = ["*/5 * * * *"]
